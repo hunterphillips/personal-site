@@ -22,7 +22,7 @@ export const projects: Project[] = [
     id: "suyo",
     name: "Suyo",
     shortDescription:
-      "Self-hosted AI assistant with scheduled jobs and approval controls",
+      "Self-hosted AI assistant that runs always-on agents across multiple runtimes",
     fullDescription:
       "A self-hosted AI assistant that manages scheduled jobs, persistent state and approval controls across multiple agent runtimes. It runs on your own Mac or Linux server and is reached from any device through one web app.",
     images: ["/assets/suyo.jpeg"],

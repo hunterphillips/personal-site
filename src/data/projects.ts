@@ -7,12 +7,27 @@ export interface Project {
   tags: string[];
   github?: string;
   link?: string;
+  // Button text for `link`. Defaults to "Visit site".
+  linkLabel?: string;
+  // A talk, award, or listing worth a line of its own.
+  highlight?: { label: string; href: string };
   caseStudyPath?: string;
   // Product page on this site, for apps I distribute.
   appPath?: string;
 }
 
+// Carousel order: the first card is the one a visitor lands on.
 export const projects: Project[] = [
+  {
+    id: "suyo",
+    name: "Suyo",
+    shortDescription: "Personal AI assistant you own, always on",
+    fullDescription:
+      "Suyo is a personal AI assistant with a computer of its own, always on. It keeps an eye on your mail, calendar, accounts, and anything else you point it at, tells you when something needs your attention, and does work for you with its own tools and browser, asking before anything that matters.",
+    images: ["/assets/suyo.jpeg"],
+    tags: ["TypeScript", "Node.js", "Claude Agent SDK", "Electron", "MCP"],
+    link: "https://heysuyo.com/",
+  },
   {
     id: "whiteboard",
     name: "Whiteboard",
@@ -25,25 +40,6 @@ export const projects: Project[] = [
     caseStudyPath: "/case-studies/whiteboard",
   },
   {
-    id: "feather",
-    name: "Feather",
-    shortDescription: "Lightweight chat interface for LLMs",
-    fullDescription:
-      "A lightweight chat interface for LLMs. Designed as a minimalist alternative to Open WebUI or LibreChat.",
-    images: ["/assets/feather.png"],
-    tags: ["React", "TypeScript", "Tailwind", "Express", "Vercel AI SDK"],
-    github: "https://github.com/hunterphillips/feather",
-  },
-  {
-    id: "email-writer",
-    name: "Email Writer",
-    shortDescription: "Fine-tuning pipeline to write emails in your style",
-    fullDescription: "Fine-tune a model to respond to emails in your style.",
-    images: ["/assets/email-writer.png"],
-    tags: ["Python", "OpenAI", "Streamlit", "Fine-tuning"],
-    github: "https://github.com/hunterphillips/email-writer",
-  },
-  {
     id: "servicenow-docs-mcp",
     name: "ServiceNow Docs MCP",
     shortDescription: "Hosted MCP server for ServiceNow documentation search",
@@ -51,7 +47,7 @@ export const projects: Project[] = [
       "A Python MCP server that gives AI agents semantic search over 287k chunks of ServiceNow documentation, with product-bundle filtering, full-page reconstruction, and both local stdio and hosted HTTP transports.",
     images: ["/assets/sn-doc-mcp-demo.png"],
     tags: ["Python", "MCP", "RAG", "ChromaDB", "Fly.io"],
-    github: "https://github.com/hunterphillips/sn-doc-search",
+    github: "https://github.com/hunterphillips/sn-docs-mcp",
     caseStudyPath: "/case-studies/servicenow-docs-mcp",
   },
   {
@@ -66,6 +62,19 @@ export const projects: Project[] = [
     appPath: "/apps/realign",
   },
   {
+    id: "email-writer",
+    name: "Email Writer",
+    shortDescription: "Fine-tuning pipeline to write emails in your style",
+    fullDescription: "Fine-tune a model to respond to emails in your style.",
+    images: ["/assets/email-writer.png"],
+    tags: ["Python", "OpenAI", "Streamlit", "Fine-tuning"],
+    github: "https://github.com/hunterphillips/email-writer",
+    highlight: {
+      label: "Featured speaker at AI Tinkerers",
+      href: "https://aitinkerers.org/badge/bdg_YNw2_XiHgPKtjI8",
+    },
+  },
+  {
     id: "font-tester",
     name: "Font Tester",
     shortDescription: "Chrome extension to preview a webpage with Google Fonts",
@@ -75,6 +84,17 @@ export const projects: Project[] = [
     tags: ["JavaScript", "Chrome Extension", "Google Fonts API"],
     github: "https://github.com/hunterphillips/font-tester",
     link: "https://chromewebstore.google.com/detail/font-tester/imccahjhfnnifmcmfelbcijnilebgggg",
+    linkLabel: "Chrome Web Store",
+  },
+  {
+    id: "feather",
+    name: "Feather",
+    shortDescription: "Lightweight chat interface for LLMs",
+    fullDescription:
+      "A lightweight chat interface for LLMs. Designed as a minimalist alternative to Open WebUI or LibreChat.",
+    images: ["/assets/feather.png"],
+    tags: ["React", "TypeScript", "Tailwind", "Express", "Vercel AI SDK"],
+    github: "https://github.com/hunterphillips/feather",
   },
   {
     id: "countdown",

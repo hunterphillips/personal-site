@@ -157,6 +157,23 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.fullDescription}
           </p>
 
+          {project.highlight && (
+            <p style={{ fontSize: '14px', fontWeight: 600, marginBottom: '20px' }}>
+              <a
+                href={project.highlight.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  color: 'var(--c-accent)',
+                  textDecoration: 'none',
+                  borderBottom: '1px solid var(--c-accent-border)',
+                }}
+              >
+                {project.highlight.label}
+              </a>
+            </p>
+          )}
+
           {/* Tags */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '24px' }}>
             {project.tags.map((tag) => (
@@ -177,32 +194,38 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             ))}
           </div>
 
-          {/* GitHub link */}
-          {project.github && <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontSize: '13px',
-              fontWeight: 600,
-              color: '#fff',
-              textDecoration: 'none',
-              padding: '10px 18px',
-              backgroundColor: 'var(--c-accent)',
-              borderRadius: '6px',
-              transition: 'background-color 0.2s',
-            }}
-            onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--c-accent-hover)')}
-            onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--c-accent)')}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg>
-            View on GitHub
-          </a>}
+          {/* Links */}
+          {(project.link || project.github) && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={linkButtonStyle}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--c-accent-hover)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--c-accent)')}
+                >
+                  {project.linkLabel ?? 'Visit site'}
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={linkButtonStyle}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--c-accent-hover)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--c-accent)')}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                  </svg>
+                  View on GitHub
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -218,6 +241,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       `}</style>
     </div>
   )
+}
+
+const linkButtonStyle: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '8px',
+  fontSize: '13px',
+  fontWeight: 600,
+  color: '#fff',
+  textDecoration: 'none',
+  padding: '10px 18px',
+  backgroundColor: 'var(--c-accent)',
+  borderRadius: '6px',
+  transition: 'background-color 0.2s',
 }
 
 function arrowStyle(side: 'left' | 'right'): React.CSSProperties {

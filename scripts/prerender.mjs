@@ -316,6 +316,15 @@ function renderAppMarkdown(page, policyPages) {
   return `${lines.join('\n')}\n`;
 }
 
+// An app's product page, then the repository, then a case study, then the
+// project's own site.
+function projectUrl(project) {
+  if (project.appPath) return `${siteUrl}${project.appPath}`;
+  if (project.github) return project.github;
+  if (project.caseStudyPath) return `${siteUrl}${project.caseStudyPath}`;
+  return project.link;
+}
+
 function renderLlmsTxt(projects, caseStudies, appLandingPages) {
   const lines = [
     '# Hunter Phillips',
@@ -335,7 +344,7 @@ function renderLlmsTxt(projects, caseStudies, appLandingPages) {
     '',
     ...projects.map(
       (project) =>
-        `- [${project.name}](${project.appPath ? `${siteUrl}${project.appPath}` : (project.github ?? `${siteUrl}${project.caseStudyPath}`)}): ${project.shortDescription}`,
+        `- [${project.name}](${projectUrl(project)}): ${project.shortDescription}`,
     ),
     '',
     '## Case Studies',

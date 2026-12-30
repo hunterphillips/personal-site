@@ -87,8 +87,8 @@ export default function Projects({ isMobile }: { isMobile?: boolean }) {
               <div
                 key={project.id}
                 style={{
-                  flex: isMobile ? '0 0 78%' : '0 0 360px',
-                  minWidth: 'min(280px, 100%)',
+                  flex: isMobile ? '0 0 84%' : '0 0 min(520px, 88%)',
+                  minWidth: 0,
                   paddingLeft: '8px',
                   paddingRight: '8px',
                 }}
@@ -127,12 +127,14 @@ export default function Projects({ isMobile }: { isMobile?: boolean }) {
           marginTop: '20px',
         }}
       >
-        <NavArrow direction="left" onClick={scrollPrev} />
+        <NavArrow direction="left" label="Previous project" onClick={scrollPrev} />
 
         <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-          {projects.map((_, i) => (
+          {projects.map((project, i) => (
             <button
               key={i}
+              aria-label={`Show ${project.name}`}
+              aria-current={i === activeIndex}
               onClick={() => emblaApi?.scrollTo(i)}
               style={{
                 width: i === activeIndex ? '20px' : '6px',
@@ -149,7 +151,7 @@ export default function Projects({ isMobile }: { isMobile?: boolean }) {
           ))}
         </div>
 
-        <NavArrow direction="right" onClick={scrollNext} />
+        <NavArrow direction="right" label="Next project" onClick={scrollNext} />
       </div>
       </div> {/* end breakout wrapper */}
 
@@ -190,8 +192,8 @@ function ProjectCard({
         borderRadius: '10px',
         overflow: 'hidden',
         cursor: isActive ? 'pointer' : 'default',
-        transform: isActive ? 'scale(1)' : 'scale(0.92)',
-        opacity: isActive ? 1 : 0.55,
+        transform: isActive ? 'scale(1)' : 'scale(0.9)',
+        opacity: isActive ? 1 : 0.5,
         transition: 'transform 0.35s ease, opacity 0.35s ease, box-shadow 0.25s ease',
         boxShadow:
           isActive && hovered
@@ -204,9 +206,10 @@ function ProjectCard({
       {/* Screenshot */}
       <div
         style={{
-          height: isMobile ? '180px' : '220px',
+          aspectRatio: '16 / 10',
           overflow: 'hidden',
           backgroundColor: 'var(--c-img-bg)',
+          borderBottom: '1px solid var(--c-divider)',
         }}
       >
         <img
@@ -216,6 +219,7 @@ function ProjectCard({
             width: '100%',
             height: '100%',
             objectFit: 'cover',
+            objectPosition: 'top',
             display: 'block',
             transition: 'transform 0.3s ease',
             transform: isActive && hovered ? 'scale(1.03)' : 'scale(1)',
@@ -224,13 +228,13 @@ function ProjectCard({
       </div>
 
       {/* Content */}
-      <div style={{ padding: '18px 20px' }}>
+      <div style={{ padding: isMobile ? '18px 20px' : '22px 24px 24px' }}>
         <div
           style={{
-            fontSize: '15px',
+            fontSize: isMobile ? '16px' : '18px',
             fontWeight: 700,
             color: 'var(--c-text)',
-            marginBottom: '4px',
+            marginBottom: '6px',
             letterSpacing: '-0.01em',
           }}
         >
@@ -238,26 +242,26 @@ function ProjectCard({
         </div>
         <div
           style={{
-            fontSize: '13px',
-            color: 'var(--c-muted)',
+            fontSize: isMobile ? '14px' : '15px',
+            color: 'var(--c-text-secondary)',
             lineHeight: 1.5,
-            marginBottom: '14px',
+            marginBottom: '16px',
           }}
         >
           {project.shortDescription}
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {project.tags.map((tag) => (
             <span
               key={tag}
               style={{
-                fontSize: '10px',
+                fontSize: '11px',
                 fontWeight: 600,
                 letterSpacing: '0.04em',
                 color: 'var(--c-accent)',
                 backgroundColor: 'var(--c-accent-light)',
-                padding: '3px 8px',
-                borderRadius: '3px',
+                padding: '4px 9px',
+                borderRadius: '4px',
               }}
             >
               {tag}
@@ -283,8 +287,8 @@ function ProjectCard({
             }}
             style={{
               display: 'block',
-              marginTop: '16px',
-              fontSize: '11px',
+              marginTop: '18px',
+              fontSize: '12px',
               fontWeight: 700,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
@@ -304,14 +308,17 @@ function ProjectCard({
 
 function NavArrow({
   direction,
+  label,
   onClick,
 }: {
   direction: 'left' | 'right';
+  label: string;
   onClick: () => void;
 }) {
   const [hovered, setHovered] = useState(false);
   return (
     <button
+      aria-label={label}
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

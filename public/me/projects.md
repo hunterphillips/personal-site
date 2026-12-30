@@ -1,6 +1,6 @@
 ## Projects
 
-**[Suyo](https://heysuyo.com/)** — A personal AI assistant with a computer of its own, always on. It keeps an eye on your mail, calendar, accounts, and anything else you point it at, tells you when something needs your attention, and does work for you with its own tools and browser, asking before anything that matters. It manages scheduled jobs, persistent state and approval controls across multiple agent runtimes, and runs on your own Mac or Linux server or on a computer Suyo hosts for you. Built with TypeScript on Node, with an Electron Mac app.
+**[Suyo](https://heysuyo.com/)** — A self-hosted AI assistant that manages scheduled jobs, persistent state and approval controls across multiple agent runtimes. It runs on your own Mac or Linux server, or on a computer Suyo hosts for you, and is reached from any device through one web app. Built with TypeScript on Node, with an Electron Mac app.
 
 **Whiteboard** — A live note-taking board for online meetings. It reads the Fireflies transcript of a meeting in progress and keeps the agenda, decisions, open questions, and follow-ups on a shared screen. A Diagram tab draws a flow, a data model, or a comparison grid when the conversation turns to one. Built with TypeScript, React, Hono, and the Vercel AI SDK. Full write-up in the [case study](https://hunterphillips.dev/case-studies/whiteboard).
 

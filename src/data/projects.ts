@@ -23,7 +23,7 @@ export const projects: Project[] = [
     name: "Suyo",
     shortDescription: "Personal AI assistant you own, always on",
     fullDescription:
-      "Suyo is a personal AI assistant with a computer of its own, always on. It keeps an eye on your mail, calendar, accounts, and anything else you point it at, tells you when something needs your attention, and does work for you with its own tools and browser, asking before anything that matters.",
+      "A self-hosted AI assistant that manages scheduled jobs, persistent state and approval controls across multiple agent runtimes. It runs on your own Mac or Linux server and is reached from any device through one web app.",
     images: ["/assets/suyo.jpeg"],
     tags: ["TypeScript", "Node.js", "Claude Agent SDK", "Electron", "MCP"],
     link: "https://heysuyo.com/",

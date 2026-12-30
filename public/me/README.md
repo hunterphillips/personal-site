@@ -59,7 +59,7 @@ Team lead for QA testing on iOS and Android
 ## 🛠️ Projects
 
 **[Suyo](https://heysuyo.com/)**
-A personal AI assistant with a computer of its own, always on. It keeps an eye on your mail, calendar, accounts, and anything else you point it at, tells you when something needs your attention, and does work for you with its own tools and browser, asking before anything that matters.
+A self-hosted AI assistant that manages scheduled jobs, persistent state and approval controls across multiple agent runtimes. It runs on your own Mac or Linux server and is reached from any device through one web app.
 <br/><br/>
 ![suyo chat screenshot](https://hunterphillips.dev/assets/suyo.jpeg)
 

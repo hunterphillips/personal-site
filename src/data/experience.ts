@@ -29,7 +29,7 @@ export const experience: Role[] = [
     companyUrl: 'https://integritypro.com/',
     dates: '2022',
     tagline:
-      "Redesigned the USDA's federal student scholarship application process around a guided form UX, increasing submissions 2.7x and reducing staff workload by 70%",
+      "Redesigned the USDA's federal scholarship application process around a guided form UX, increasing submissions 2.7x and reducing staff workload by 70%",
     bullets: [
       // 'Designed an agent framework to generate application files directly from user stories via elicitation, instance analysis, and spec-driven development',
     ],

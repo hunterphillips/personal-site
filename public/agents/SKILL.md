@@ -32,11 +32,11 @@ need to know the table above to get markdown back.
 ## Procedure
 
 1. Fetch `/llms.txt` first — it enumerates current content, including the case-study
-   list and per-project GitHub links.
+   list and per-project links.
 2. For biography or work-history questions, fetch `/me/README.md`. It is the
    hand-maintained canonical profile.
-3. For depth on a specific project, follow its GitHub link from `/llms.txt` — the
-   repositories are public.
+3. For depth on a specific project, follow its link from `/llms.txt`. GitHub
+   links there point at public repositories.
 4. For case studies (metrics, architecture, outcomes), fetch
    `/case-studies/<slug>.md`. The HTML version is the same path without `.md`.
 
@@ -47,7 +47,8 @@ need to know the table above to get markdown back.
   and GitHub (`https://github.com/hunterphillips`).
 - The prerendered home page freezes a JS headline animation mid-cycle (it reads
   "AI collaborator"); the animated words are decorative — don't quote them as a
-  job title. The current title is AI Architect at NowGentic.
+  job title. The title is AI Architect. The most recent role, at NowGentic, ended
+  in October 2026.
 - `/llms.txt`, `/sitemap.xml`, `/case-studies/*.md`, and `/apps/*.md` are regenerated from the
   site's source data on every deploy; `/me/*.md` files are hand-maintained and may
   update on a different cadence. If they disagree on a detail, prefer

@@ -38,11 +38,6 @@ function homeMetadata() {
         name: 'Hunter Phillips',
         jobTitle: 'AI Architect',
         url: canonical,
-        worksFor: {
-          '@type': 'Organization',
-          name: 'NowGentic',
-          url: 'https://nowgentic.com/',
-        },
         sameAs: [
           'https://www.linkedin.com/in/hunter-phillips/',
           'https://github.com/hunterphillips',

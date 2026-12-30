@@ -1,4 +1,4 @@
-import { BriefcaseIcon } from '@phosphor-icons/react';
+import { BriefcaseIcon, MedalIcon } from '@phosphor-icons/react';
 import { experience } from '../data/experience';
 import SectionHeader from './SectionHeader';
 
@@ -128,6 +128,27 @@ export default function Experience({ isMobile }: ExperienceProps) {
                   {role.tagline}
                 </div>
               </div>
+
+              {role.note && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '6px',
+                    marginTop: '8px',
+                    fontSize: '13px',
+                    lineHeight: 1.5,
+                    color: 'var(--c-text-secondary)',
+                  }}
+                >
+                  <MedalIcon
+                    size={16}
+                    color="var(--c-accent)"
+                    style={{ flexShrink: 0, marginTop: '2px' }}
+                  />
+                  {role.note}
+                </div>
+              )}
 
               {/* Bullets — animated expand */}
               {hasBullets && (
